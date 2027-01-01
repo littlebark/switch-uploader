@@ -8,8 +8,8 @@
 Config g_cfg;
 
 #define DEFAULT_BASE     "http://192.168.5.42:5178"
-#define DEFAULT_LOG_PATH "/api/nintendo/3ds/upload"
-#define DEFAULT_PIC_PATH "/api/nintendo/3ds/uploadPic"
+#define DEFAULT_LOG_PATH "/api/nintendo/switch/upload"
+#define DEFAULT_PIC_PATH "/api/nintendo/switch/uploadPic"
 
 static const char default_file[] =
     "# Switch Uploader configuration\n"

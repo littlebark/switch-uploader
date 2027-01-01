@@ -57,8 +57,8 @@ C:\devkitPro\tools\bin\nxlink.exe -a 192.168.5.26 switch-uploader.nro
 
 ```ini
 base=http://192.168.5.42:5178
-log_path=/api/nintendo/3ds/upload
-pic_path=/api/nintendo/3ds/uploadPic
+log_path=/api/nintendo/switch/upload
+pic_path=/api/nintendo/switch/uploadPic
 ```
 
 - `base`：电脑服务地址，**只支持 `http://`**（NRO 内没有 TLS）
