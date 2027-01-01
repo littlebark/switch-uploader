@@ -7,15 +7,15 @@
 - 尝试读取虚拟系统的机内（NAND）相册，读不到时给出提示
 - 地址只需改 SD 卡上的 `config.txt`，不用重新编译
 
-源码对应在 `C:\Users\bark\CodeHub\switch-uploader`，同目录下的 3DS 版见 `3ds-uploader`。
+同类的 3DS 版本见 [3ds-uploader](https://github.com/littlebark/3ds-uploader)，电脑端接口约定见 [`docs/api.md`](docs/api.md)。
 
 ## 安装
 
-1. 取 `dist/switch-uploader.nro`（或自行构建的 `switch-uploader.nro`）
+1. 取 `dist/switch-uploader.nro`（或 Release 里的资产、或自行构建的 `switch-uploader.nro`）
 2. 放到 SD 卡 `sdmc:/switch/switch-uploader/switch-uploader.nro`
 3. 在 hbmenu（相册里按 R 或按 R 启动任意游戏 / 直接进相册的 hbmenu）里启动 **Switch Uploader**
    - 想拿完整内存可以“按住 R 点开相册里的游戏”进 hbmenu（title override）；相册里直接启动（applet 模式）一般也够用
-4. 首次启动会在同一目录生成 `config.txt`；默认地址已经指向 `http://192.168.5.42:5178`
+4. 首次启动会在同一目录生成 `config.txt`；默认 `base=http://192.168.5.42:5178`，按自己电脑的地址改即可
 
 也可以用电脑直接推送运行（调试用）：hbmenu 按 `Y` 进 netloader，然后
 
@@ -49,7 +49,7 @@ C:\devkitPro\tools\bin\nxlink.exe -a 192.168.5.26 switch-uploader.nro
 
 ### 相册范围
 
-只扫虚拟系统相册：读取 `sdmc:/emuMMC/emummc.ini`，取 `nintendo_path`（你这台是 `emuMMC/SD00/Nintendo`），扫 `sdmc:/emuMMC/SD00/Nintendo/Album/YYYY/MM/DD/*.jpg`；没有装 emuMMC 时才退回 `sdmc:/Nintendo/Album`。根目录那份属于原系统的相册不会被读。
+只扫虚拟系统相册：读取 `sdmc:/emuMMC/emummc.ini`，取 `nintendo_path`（例如 `emuMMC/SD00/Nintendo`），扫 `sdmc:/emuMMC/SD00/Nintendo/Album/YYYY/MM/DD/*.jpg`；没有装 emuMMC 时才退回 `sdmc:/Nintendo/Album`。根目录那份属于原系统的相册不会被读。
 
 机内（NAND）相册：启动时尝试用 `fsOpenImageDirectoryFileSystem(FsImageDirectoryId_Nand)` 挂载，成功就读当前运行系统（虚拟系统）的机内相册，和 SD 相册合并显示（文件后带 `NAND` 标记）；普通 NRO 可能没有这个权限，失败时主页与状态栏会提示“Console album not accessible”，并把机内截图按官方路径复制出来：**设置 → 数据管理 → 管理画面照片 → 系统内存里的照片 → 复制到 microSD**。想核对机内相册也可以用 DBI 的 MTP（`switch/dbi/DBI.nro`，按 `X` 启动 MTP 后电脑资源管理器里的 `Album`）。
 
